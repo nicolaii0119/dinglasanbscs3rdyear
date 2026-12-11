@@ -1,0 +1,27 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_and_deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: "${{ secrets.GITHUB_TOKEN }}"
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"
+          projectId: "your-actual-firebase-project-id"
+          channelId: live
+
+      - name: Deploy to Apache (/var/www/html/kdinglasan)
+        run: |
+          sudo mkdir -p /var/www/html/kdinglasan
+          sudo rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/html/kdinglasan/
+          sudo chown -R www-data:www-data /var/www/html/kdinglasan
