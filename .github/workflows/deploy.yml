@@ -12,14 +12,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"
-          projectId: "your-actual-firebase-project-id"
-          channelId: live
-
       - name: Deploy to Server Directory
         run: |
           rsync -rlptD --delete --no-owner --no-group --exclude='.git' --exclude='.github' ./ /var/www/student_user_3/dinglasanbscs3rdyear/
