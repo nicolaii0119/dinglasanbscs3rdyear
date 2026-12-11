@@ -14,5 +14,5 @@ jobs:
 
       - name: Deploy to Target Directory
         run: |
-          rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/student_user_3/dinglasanbscs3rdyear/
+          rsync -rlptD --delete --no-owner --no-group --exclude='.git' --exclude='.github' ./ /var/www/student_user_3/dinglasanbscs3rdyear/
           sudo chown -R www-data:www-data /var/www/student_user_3/dinglasanbscs3rdyear
