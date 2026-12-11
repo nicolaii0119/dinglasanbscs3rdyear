@@ -12,15 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}"
-          projectId: "your-actual-firebase-project-id"
-          channelId: live
-
-      - name: Deploy to Apache (/var/www/html/kdinglasan)
+      - name: Deploy to Apache
         run: |
           sudo mkdir -p /var/www/html/kdinglasan
           sudo rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/html/kdinglasan/
