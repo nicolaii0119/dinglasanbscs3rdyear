@@ -17,4 +17,5 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MIDTERM_59AA4 }}
           channelId: live
-          projectId: midterm-59aa4
+          projectId: dinglasanbscs3rdyear
+
