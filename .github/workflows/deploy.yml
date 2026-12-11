@@ -12,8 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to Apache
+      - name: Deploy to Target Directory
         run: |
-          sudo mkdir -p /var/www/html/kdinglasan
-          sudo rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/html/kdinglasan/
-          sudo chown -R www-data:www-data /var/www/html/kdinglasan
+          rsync -av --delete --exclude='.git' --exclude='.github' ./ /var/www/student_user_3/dinglasanbscs3rdyear/
+          sudo chown -R www-data:www-data /var/www/student_user_3/dinglasanbscs3rdyear
